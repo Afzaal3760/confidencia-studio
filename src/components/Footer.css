@@ -1,0 +1,24 @@
+footer{background:linear-gradient(180deg,#2B1B07,var(--ink));color:#fff;padding:4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:3rem;align-items:start}
+.foot-logo{display:block;width:min(252px,72vw);height:auto;margin:-.4rem 0 .2rem}
+.foot .brand-name strong{color:#fff}
+.foot .brand-name span{color:rgba(255,255,255,.6)}
+.foot-tag{color:rgba(255,255,255,.68);font-weight:300;max-width:22rem;margin:1.2rem 0 1.5rem}
+.foot h4{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin:.4rem 0 1.1rem;font-weight:600}
+.foot nav{display:grid;gap:.15rem}
+.foot nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.92rem;padding:.42rem 0;width:max-content;transition:color .3s ease,transform .35s var(--ease)}
+.foot nav a:hover{color:var(--yellow);transform:translateX(6px)}
+.foot-contact{display:grid;gap:.7rem;color:rgba(255,255,255,.8);font-weight:300}
+.foot-contact a{color:#fff;text-decoration:none;word-break:break-all}
+.foot-contact a:hover{color:var(--yellow)}
+footer .social-btn{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.22)}
+@media(max-width:860px){.foot{grid-template-columns:1fr;gap:2.2rem}}
+@media(max-width:768px){
+  .foot>div:first-child>.brand{justify-content:center}
+  .foot-logo{width:min(140px,72vw);max-width:140px;margin:-.4rem auto .2rem}
+}
+.foot-note{
+  margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;
+  font-size:.86rem;color:rgba(255,255,255,.6);
+}

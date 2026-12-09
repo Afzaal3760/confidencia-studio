@@ -1,0 +1,108 @@
+.hero{
+  position:relative;padding:4.5rem 0 5rem;overflow:hidden;
+  background:linear-gradient(118deg,#FFE09A 0%,#FFD7A8 48%,#FFC29E 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 88% 8%,rgba(255,99,150,.42),transparent 65%),
+    radial-gradient(640px 460px at -10% 90%,rgba(255,170,38,.6),transparent 65%),
+    linear-gradient(180deg,rgba(255,214,140,.5),rgba(255,190,140,0) 72%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);
+}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--ink)}
+/* Hero type matches the reference: one elegant thin display face throughout */
+h1{
+  font-family:var(--display);font-weight:400;line-height:1.05;margin:0 0 .9rem;
+  font-size:clamp(2.65rem,7.2vw,5.9rem);letter-spacing:.015em;text-transform:uppercase;
+}
+.studio-line{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.02rem,2.4vw,1.55rem);letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 1.15rem;
+}
+.hero p.lead{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(1rem,1.9vw,1.22rem);line-height:1.55;letter-spacing:.13em;
+  color:var(--ink-soft);margin:0 0 2.6rem;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.hero .btn.hero-book{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:1.22rem;letter-spacing:.1em;
+  background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;
+  min-height:56px;padding:.85rem 2.3rem;
+}
+.hero .btn.hero-book:hover{background:var(--ink);color:#fff}
+
+.photo-arch{position:relative;justify-self:center;width:min(420px,100%)}
+.photo-arch .frame{
+  aspect-ratio:4/5.1;border-radius:999px 999px 26px 26px;overflow:hidden;position:relative;
+  background:var(--grad);
+  box-shadow:0 40px 70px -34px rgba(255,138,42,.8);
+}
+.hero-photo{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 16%;
+}
+.arch-ring{
+  position:absolute;inset:-16px;border:1px solid rgba(23,18,8,.22);
+  border-radius:999px 999px 34px 34px;pointer-events:none;
+}
+.hero-badge{
+  position:absolute;left:-2.2rem;bottom:2.4rem;z-index:3;background:#fff;
+  border:1px solid var(--line);border-radius:16px;padding:.85rem 1.15rem;
+  box-shadow:0 22px 40px -22px rgba(23,18,8,.35);max-width:230px;
+  transition:transform .3s var(--ease),box-shadow .3s ease;
+}
+.hero-badge .b1{font-family:var(--serif);font-style:italic;font-size:1.12rem;line-height:1.3}
+.hero-badge .b2{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:.25rem}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .hero-badge:hover{
+    transform:translateY(-4px);
+    box-shadow:0 28px 44px -22px rgba(23,18,8,.48);
+  }
+}
+@media(max-width:920px){
+  .hero{padding:2.8rem 0 3.6rem}
+  .hero-grid{grid-template-columns:1fr;gap:3rem}
+  .hero-badge{left:.4rem;bottom:1rem}
+}
+@media(max-width:768px){
+  .hero{padding:1.25rem 0}
+  .hero-grid{gap:.9rem}
+  .hero-grid>div:first-child h1{margin-bottom:.4rem}
+  .studio-line{margin-bottom:.55rem}
+  .hero p.lead{margin-bottom:.85rem}
+  .hero-ctas{justify-content:center}
+  .hero .btn.hero-book{
+    min-height:44px;padding:.55rem 1.2rem;font-size:.95rem;letter-spacing:.08em;
+  }
+  .photo-arch{
+    display:flex;flex-direction:column;align-items:center;
+    width:fit-content;max-width:100%;
+  }
+  .photo-arch .frame{
+    width:auto;height:min(62vh,calc(100vh - 20rem));aspect-ratio:373 / 664;
+  }
+  .hero-photo{width:100%;height:100%;object-fit:contain;object-position:center}
+  .hero-badge{
+    left:.6rem;bottom:.6rem;width:min(170px,calc(100% - 1.2rem));max-width:none;
+    padding:.48rem .7rem;border-radius:12px;
+  }
+  .hero-badge .b1{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:.82rem;line-height:1.2;
+  }
+  .hero-badge .b2{
+    font-size:.45rem;letter-spacing:.08em;white-space:nowrap;margin-top:.15rem;
+  }
+}
+@supports (height:1svh){
+  @media(max-width:768px){
+    .photo-arch .frame{height:min(62svh,calc(100svh - 20rem))}
+  }
+}

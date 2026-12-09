@@ -1,0 +1,9 @@
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:.95rem 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{
+  font-family:var(--serif);font-style:italic;font-size:1.25rem;padding:0 1.4rem;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:2.8rem;
+}
+.marquee span::after{content:"✦";font-style:normal;font-size:.85rem;color:var(--yellow)}
+@keyframes slide{to{transform:translateX(-50%)}}

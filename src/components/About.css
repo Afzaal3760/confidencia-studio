@@ -1,0 +1,48 @@
+.about-grid{display:grid;grid-template-columns:.78fr 1.12fr .9fr;gap:2.6rem;align-items:start}
+.about-photo{margin:0;position:relative}
+.about-photo::after{
+  content:"";position:absolute;inset:-13px;border:1px solid rgba(255,138,42,.75);
+  border-radius:30px;pointer-events:none;
+}
+.about-photo img{
+  display:block;width:100%;aspect-ratio:3/4.35;object-fit:cover;object-position:center 14%;
+  border-radius:24px;box-shadow:var(--shadow-lg);
+}
+.about-photo figcaption{
+  margin-top:1rem;text-align:center;font-family:var(--serif);font-style:italic;
+  font-size:1.02rem;color:var(--ink-soft);
+}
+.about-statement{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.35;font-weight:500;margin:0 0 1.6rem}
+.about-statement em{
+  font-style:italic;
+  background:linear-gradient(transparent 76%,rgba(255,201,38,.65) 76%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.about-grid p{color:var(--ink-soft);font-weight:300;font-size:1.08rem}
+.for-you{background:linear-gradient(160deg,rgba(255,241,184,.9),rgba(255,126,95,.28));border:1px solid var(--line);border-radius:var(--radius);padding:2rem}
+.for-you h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:0 0 1.2rem}
+.for-you ul{list-style:none;margin:0;padding:0;display:grid;gap:1.05rem}
+.for-you li{display:flex;gap:.85rem;align-items:flex-start;line-height:1.55}
+.for-you li::before{
+  content:"✦";flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:.8rem;color:var(--orange);margin-top:.1rem;
+  transition:transform .35s var(--ease),background-color .25s ease,color .25s ease,box-shadow .25s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .for-you li:hover::before{
+    transform:rotate(45deg) scale(1.12);
+    background:var(--ink);color:var(--yellow);
+    box-shadow:0 6px 16px -8px rgba(23,18,8,.5);
+  }
+}
+.signature{margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:1.6rem}
+.signature small{display:block;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:.3rem}
+@media(max-width:1020px){
+  .about-grid{grid-template-columns:.85fr 1.15fr;gap:2.4rem}
+  .about-grid .for-you{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .about-grid{grid-template-columns:1fr;gap:2.2rem}
+  .about-photo{max-width:420px;width:100%;margin-inline:auto}
+  .about-photo img{aspect-ratio:4/4.4}
+}

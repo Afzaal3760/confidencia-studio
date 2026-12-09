@@ -1,0 +1,18 @@
+/* Closing CTA */
+.closing{padding:0}
+.closing-band{
+  background:url("../assets/begin-today.jpg") center 38%/cover no-repeat;
+  border-radius:32px;padding:4.2rem 2rem;text-align:center;position:relative;overflow:hidden;color:#fff;
+}
+.closing-band::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(43,24,4,.62) 0%,rgba(43,24,4,.52) 55%,rgba(43,24,4,.66) 100%);
+}
+.closing-band>*{position:relative}
+.closing-band .eyebrow{color:#fff}
+.closing-band .eyebrow::before{background:#fff}
+.closing-band h2{max-width:52rem;margin:0 auto 1rem;color:#fff}
+.closing-band h2 em{color:var(--yellow)}
+.closing-band p{font-size:1.15rem;margin:0 auto 2.2rem;max-width:34rem;color:rgba(255,255,255,.94)}
+.closing-band .btn{background:var(--ink);color:#fff}
+.closing-band .btn:hover{background:var(--yellow);color:var(--ink)}
